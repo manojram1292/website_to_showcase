@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Larkspur Family Health · Your neighborhood family doctor</title>
+<meta name="description" content="The doctor down the street for every age at home. Book online, refill a prescription or check results in one place.">
+<meta name="theme-color" content="#F6EEDF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* ===== Concept C · Neighborhood ===== */
+:root{
+  --cream:#F6EEDF; --cream-2:#EFE3CD; --clay:#A9481F; --clay-2:#8C3A17; --sage:#4F6145; --sage-l:#C9D3B8;
+  --plum:#3B2A33; --ink:#2B2420; --ink-2:#5A4E46; --sun:#E9A93C; --white:#FFFBF4; --line:#DCCDB3;
+  --disp:"Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --body:"Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --max:1200px; --gut:clamp(18px,4vw,44px); --r:28px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 18px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+svg,img{display:block;max-width:100%}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--plum);color:var(--white);padding:10px 16px;z-index:100;border-radius:8px}
+.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--plum);outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.note{background:var(--plum);color:#F1E6E9;font-size:14px}
+.note .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:8px;padding-bottom:8px}
+.note button{background:none;border:1px solid #8E7682;color:inherit;font:inherit;border-radius:99px;padding:2px 12px;cursor:pointer}
+
+header{padding:18px 0}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo b{font:800 22px/1 var(--disp);letter-spacing:-.02em}
+nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:6px;background:var(--white);border-radius:99px;box-shadow:0 1px 0 var(--line)}
+nav a{display:block;text-decoration:none;padding:9px 16px;border-radius:99px;font-size:16px}
+nav a:hover{background:var(--cream-2)}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 17px/1 var(--body);text-decoration:none;border:0;cursor:pointer;padding:16px 24px;border-radius:99px;transition:transform .2s,background .2s}
+.btn-clay{background:var(--clay);color:var(--white)}
+.btn-clay:hover{background:var(--clay-2);transform:translateY(-2px)}
+.btn-soft{background:var(--white);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn-soft:hover{background:var(--ink);color:var(--white)}
+.menu{display:none;background:var(--white);border:0;border-radius:99px;padding:12px 18px;font:600 16px var(--body);color:var(--ink)}
+@media (max-width:960px){nav{display:none}.menu{display:inline-block}.hdr-book{display:none}
+  nav.open{display:block;position:absolute;left:var(--gut);right:var(--gut);top:118px;z-index:60}
+  nav.open ul{flex-direction:column;border-radius:20px;padding:10px;box-shadow:0 20px 40px rgba(59,42,51,.18)}nav.open a{font-size:20px}}
+
+/* hero */
+.hero{padding:clamp(20px,4vw,48px) 0 clamp(40px,6vw,80px)}
+.hgrid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,5vw,64px);align-items:center}
+.hello{display:inline-flex;align-items:center;gap:10px;background:var(--sage-l);color:var(--sage);font-weight:600;font-size:15px;padding:8px 14px;border-radius:99px;color:#3F4E35}
+h1{font:800 clamp(46px,6.8vw,92px)/.98 var(--disp);letter-spacing:-.035em;margin:20px 0 22px;font-variation-settings:"opsz" 96}
+h1 .u{background:linear-gradient(transparent 68%,var(--sun) 68%,var(--sun) 90%,transparent 90%)}
+.lede{font-size:clamp(19px,1.7vw,22px);color:var(--ink-2);max-width:32ch;margin:0 0 30px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.arch{position:relative;aspect-ratio:5/6;border-radius:999px 999px var(--r) var(--r);overflow:hidden;background:#F3D9A8}
+.arch svg{position:absolute;inset:0;width:100%;height:100%}
+.sticker{position:absolute;left:-14px;bottom:42px;background:var(--white);border-radius:18px;padding:14px 18px;box-shadow:0 14px 30px rgba(59,42,51,.16);font-size:15px;line-height:1.35;transform:rotate(-3deg)}
+.sticker b{display:block;font:800 20px var(--disp)}
+@media (max-width:860px){.hgrid{grid-template-columns:1fr}.arch{aspect-ratio:1/1;max-width:520px}}
+
+/* line-draw */
+.draw path,.draw line,.draw circle.d{stroke-dasharray:var(--len,800);stroke-dashoffset:0}
+@media (prefers-reduced-motion:no-preference){
+  .draw path,.draw line,.draw circle.d{stroke-dashoffset:var(--len,800);animation:draw 2.4s cubic-bezier(.3,.6,.2,1) forwards;animation-delay:var(--dl,0s)}
+  .pop{opacity:0;animation:pop .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--dl,1.6s)}
+  .sun{animation:rise 2.6s cubic-bezier(.2,.7,.2,1) forwards}
+}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes rise{from{transform:translateY(60px)}to{transform:none}}
+
+/* help chooser */
+.help{background:var(--white);border-radius:var(--r);padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:auto repeat(4,1fr);gap:12px;align-items:center;margin-top:-8px}
+.help h2{font:800 22px/1.15 var(--disp);margin:0 12px 0 4px;max-width:10ch}
+.help a{display:flex;flex-direction:column;gap:6px;text-decoration:none;padding:18px;border-radius:20px;background:var(--cream);transition:background .2s,transform .2s;min-height:112px;justify-content:space-between}
+.help a:hover{background:var(--cream-2);transform:translateY(-3px)}
+.help a b{font:600 19px/1.2 var(--disp)}
+.help a span{font-size:15px;color:var(--ink-2)}
+.help svg{width:28px;height:28px;color:var(--clay)}
+@media (max-width:900px){.help{grid-template-columns:1fr 1fr}.help h2{grid-column:1/-1;max-width:none}}
+
+section{padding:clamp(64px,9vw,120px) 0}
+.eyebrow{font:600 14px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--clay);margin:0 0 14px}
+h2.big{font:800 clamp(36px,5vw,64px)/1.02 var(--disp);letter-spacing:-.03em;margin:0 0 20px;max-width:17ch}
+.intro{color:var(--ink-2);max-width:52ch;margin:0 0 clamp(36px,5vw,56px)}
+
+/* life stages */
+.life{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.life::before{content:"";position:absolute;left:4%;right:4%;top:46px;height:3px;background:repeating-linear-gradient(90deg,var(--clay) 0 10px,transparent 10px 18px)}
+.stage{position:relative;text-align:left}
+.stage .ic{width:92px;height:92px;border-radius:50%;background:var(--white);display:grid;place-items:center;margin-bottom:18px;box-shadow:0 0 0 6px var(--cream)}
+.stage .ic svg{width:54px;height:54px}
+.stage h3{font:800 22px/1.15 var(--disp);margin:0 0 6px}
+.stage p{margin:0;font-size:16px;color:var(--ink-2)}
+@media (max-width:900px){.life{grid-template-columns:1fr;gap:26px}.life::before{left:45px;right:auto;top:20px;bottom:20px;width:3px;height:auto;background:repeating-linear-gradient(180deg,var(--clay) 0 10px,transparent 10px 18px)}.stage{display:grid;grid-template-columns:92px 1fr;gap:18px;align-items:center}.stage .ic{margin:0}}
+
+/* doctor letter */
+.team{background:var(--sage);color:#F3F1E8;border-radius:var(--r);padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,5vw,64px);align-items:center}
+.team .eyebrow{color:#F1E3B4}
+.portrait{aspect-ratio:1;border-radius:50%;background:#748866;overflow:hidden}
+.letter p{font-size:clamp(19px,1.8vw,22px);line-height:1.55;margin:0 0 16px;color:#F3F1E8}
+.letter h2{font:800 clamp(32px,4vw,52px)/1.05 var(--disp);margin:0 0 20px;letter-spacing:-.03em}
+.sig{display:flex;align-items:center;gap:16px;margin-top:22px}
+.sig small{display:block;color:#E6EBDD;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{background:rgba(255,255,255,.10);padding:6px 12px;border-radius:99px;font-size:15px}
+@media (max-width:860px){.team{grid-template-columns:1fr}.portrait{max-width:260px}}
+
+/* info tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.tabs button{font:600 17px var(--body);border:0;border-radius:99px;padding:12px 20px;background:var(--white);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--plum);color:var(--white)}
+.panel{background:var(--white);border-radius:var(--r);padding:clamp(22px,4vw,48px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,56px)}
+.panel[hidden]{display:none}
+.panel h3{font:800 28px/1.15 var(--disp);margin:0 0 12px;letter-spacing:-.02em}
+.panel p{margin:0 0 12px;color:var(--ink-2)}
+.check{list-style:none;padding:0;margin:0}
+.check li{padding:12px 0 12px 38px;border-bottom:1px dashed var(--line);position:relative}
+.check li::before{content:"";position:absolute;left:0;top:13px;width:24px;height:24px;border-radius:50%;background:var(--sage-l) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 12.5l3.2 3L17 9' fill='none' stroke='%233F4E35' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+.callout{margin-top:24px;background:#F6DCD0;border-radius:18px;padding:16px 20px;font-size:16px;color:#4A1E0C}
+@media (max-width:860px){.panel{grid-template-columns:1fr}}
+
+/* blog */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.filters button{font:600 16px var(--body);border:2px solid var(--ink);background:transparent;border-radius:99px;padding:9px 16px;cursor:pointer;color:var(--ink)}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--white)}
+.posts{display:grid;grid-template-columns:1.4fr 1fr;grid-auto-rows:auto;gap:20px}
+.post{background:var(--white);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .3s}
+.post:hover{transform:translateY(-4px)}
+.post.lead{grid-row:span 2}
+.post button{all:unset;cursor:pointer;display:flex;flex-direction:column;height:100%}
+.post button:focus-visible{outline:3px solid var(--plum);outline-offset:-3px;border-radius:var(--r)}
+.post .art{aspect-ratio:16/9}
+.post.lead .art{aspect-ratio:4/3}
+.post .art svg{width:100%;height:100%}
+.post .txt{padding:22px 24px 26px}
+.post .t{font:600 14px var(--body);color:var(--clay);text-transform:uppercase;letter-spacing:.08em}
+.post h3{font:800 24px/1.15 var(--disp);margin:6px 0 8px;letter-spacing:-.02em}
+.post.lead h3{font-size:clamp(28px,3vw,38px)}
+.post p{margin:0;color:var(--ink-2);font-size:16px}
+.post[hidden]{display:none}
+.postnote{font-size:15px;color:var(--ink-2);margin-top:20px}
+@media (max-width:860px){.posts{grid-template-columns:1fr}.post.lead{grid-row:auto}}
+
+dialog{border:0;border-radius:var(--r);padding:0;max-width:720px;width:calc(100% - 28px);background:var(--white);color:var(--ink)}
+dialog::backdrop{background:rgba(59,42,51,.55)}
+.dlg{padding:clamp(22px,5vw,52px);max-height:86vh;overflow:auto}
+.dlg h3{font:800 clamp(30px,4vw,44px)/1.05 var(--disp);letter-spacing:-.03em;margin:8px 0 18px}
+.dlg h4{font:800 20px var(--disp);margin:24px 0 6px}
+.dlg p,.dlg li{color:var(--ink-2)}
+.dlg .disc{font-size:15px;border-top:1px dashed var(--line);padding-top:14px;margin-top:26px}
+.x{float:right;position:sticky;top:0;background:var(--cream);border:0;border-radius:99px;padding:9px 16px;font:600 15px var(--body);cursor:pointer;color:var(--ink)}
+
+/* reviews */
+.revs{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:20px;align-items:start}
+.rev{background:var(--white);border-radius:var(--r);padding:26px}
+.rev:nth-child(1){background:var(--sun);transform:rotate(-1.2deg)}
+.rev:nth-child(2){margin-top:40px}
+.rev:nth-child(3){background:var(--sage-l);transform:rotate(1deg)}
+.rev p{font:600 clamp(19px,1.8vw,23px)/1.35 var(--disp);margin:0 0 14px}
+.rev small{color:var(--ink);font-size:15px}
+@media (max-width:860px){.revs{grid-template-columns:1fr}.rev:nth-child(2){margin:0}}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px)}
+.vcard{background:var(--plum);color:#F1E6E9;border-radius:var(--r);padding:clamp(24px,4vw,44px)}
+.vcard h3{font:800 30px/1.1 var(--disp);margin:0 0 16px;color:var(--white)}
+.vcard dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:0 0 20px}
+.vcard dt{color:#C9B4BE}.vcard dd{margin:0}
+.vcard a{color:var(--white)}
+.urg{background:rgba(255,255,255,.1);border-radius:16px;padding:14px 16px;font-size:16px;margin-top:10px}
+form.msg{background:var(--white);border-radius:var(--r);padding:clamp(24px,4vw,44px)}
+form.msg h3{font:800 30px/1.1 var(--disp);margin:0 0 8px}
+.warn{background:#F6DCD0;color:#4A1E0C;border-radius:14px;padding:12px 16px;font-size:16px;margin:12px 0 18px}
+.f{margin-bottom:14px}
+.f label{display:block;font-weight:600;margin-bottom:6px;font-size:16px}
+.f input,.f select,.f textarea{width:100%;font:400 17px var(--body);padding:13px 15px;border:2px solid var(--line);border-radius:14px;background:var(--cream);color:var(--ink)}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--plum);outline:none}
+.f textarea{min-height:110px}
+.tiny{font-size:14px;color:var(--ink-2);margin-top:12px}
+@media (max-width:860px){.contact{grid-template-columns:1fr}}
+
+footer{padding:56px 0 36px;border-top:2px dashed var(--line);font-size:16px}
+.fg{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:28px}
+footer h4{font:800 18px var(--disp);margin:0 0 10px}
+footer ul{list-style:none;padding:0;margin:0}footer li{margin:0 0 6px}
+footer a{text-decoration:none}footer a:hover{text-decoration:underline}
+.legal{margin-top:36px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;font-size:14px;color:var(--ink-2)}
+@media (max-width:860px){.fg{grid-template-columns:1fr}}
+
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,160%);background:var(--plum);color:var(--white);padding:14px 22px;border-radius:99px;font-size:16px;z-index:90;transition:transform .4s cubic-bezier(.2,.7,.2,1);max-width:calc(100% - 28px)}
+.toast.show{transform:translate(-50%,0)}
+@media (prefers-reduced-motion:no-preference){.rv{opacity:0;transform:translateY(20px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}}
+.mbook{display:none}
+@media (max-width:700px){.mbook{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;justify-content:center;box-shadow:0 12px 30px rgba(59,42,51,.25)}body{padding-bottom:86px}}
+</style>
+<meta name="robots" content="noindex">
+<style>html,body{overflow-x:clip}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="note" id="note" role="note"><div class="wrap"><span>Design concept C · Clinic name, team, reviews and contact details are placeholders.</span><button type="button" onclick="this.closest('.note').remove()">Hide</button></div></div>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Larkspur Family Health, home">
+      <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#A9481F"/><path d="M22 34V14" stroke="#FFFBF4" stroke-width="2.4" stroke-linecap="round"/><circle cx="22" cy="12" r="3" fill="#E9A93C"/><path d="M22 20c-4 0-6-2-7-4 4 0 6 2 7 4zM22 20c4 0 6-2 7-4-4 0-6 2-7 4zM22 27c-4 0-7-2-8-5 4 0 7 2 8 5zM22 27c4 0 7-2 8-5-4 0-7 2-8 5z" fill="#FFFBF4"/></svg>
+      <b data-c="name">Larkspur Family Health</b>
+    </a>
+    <nav id="nav" aria-label="Main"><ul>
+      <li><a href="#care">Care</a></li><li><a href="#team">Our doctor</a></li><li><a href="#info">Patient info</a></li><li><a href="#notes">Health notes</a></li><li><a href="#contact">Contact</a></li>
+    </ul></nav>
+    <a class="btn btn-clay hdr-book" href="#contact">Book a visit</a>
+    <button class="menu" id="menuBtn" type="button" aria-controls="nav" aria-expanded="false">Menu</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="h1" style="padding-top:clamp(20px,4vw,48px)">
+    <div class="wrap">
+      <div class="hgrid">
+        <div>
+          <span class="hello">Now welcoming new patients in <span data-c="city">Your City</span></span>
+          <h1 id="h1">The doctor down the street, for <span class="u">everyone</span> at home.</h1>
+          <p class="lede">Babies, teenagers, parents and grandparents, all looked after by one family doctor who gets to know you.</p>
+          <div class="ctas">
+            <a class="btn btn-clay" href="#contact">Book a visit</a>
+            <a class="btn btn-soft" href="tel:+15555550142">Call <span data-c="phone">(555) 555-0142</span></a>
+          </div>
+        </div>
+        <div class="arch" role="img" aria-label="Drawing of a small clinic on a tree-lined street on a sunny morning">
+          <svg viewBox="0 0 500 600" aria-hidden="true" class="draw">
+            <rect width="500" height="600" fill="#F3D9A8"/>
+            <g class="sun"><circle cx="360" cy="170" r="54" fill="#E9A93C"/></g>
+            <rect x="0" y="470" width="500" height="130" fill="#C9D3B8"/>
+            <rect x="0" y="500" width="500" height="20" fill="#EFE3CD"/>
+            <!-- building -->
+            <rect class="pop" style="--dl:1.2s" x="120" y="250" width="250" height="220" fill="#FFFBF4"/>
+            <path d="M110 252 L245 170 L380 252" fill="none" stroke="#2B2420" stroke-width="4" stroke-linejoin="round" style="--len:330"/>
+            <path d="M120 250 V470 H370 V250" fill="none" stroke="#2B2420" stroke-width="4" style="--len:700;--dl:.2s"/>
+            <rect class="pop" style="--dl:1.5s" x="160" y="290" width="60" height="60" rx="30" fill="#C9D3B8"/>
+            <rect class="pop" style="--dl:1.6s" x="270" y="290" width="60" height="60" rx="30" fill="#C9D3B8"/>
+            <path d="M215 470 V390 Q245 360 275 390 V470" fill="#A9481F" stroke="#2B2420" stroke-width="4" style="--len:260;--dl:.5s"/>
+            <path d="M232 220 h26 M245 207 v26" stroke="#A9481F" stroke-width="6" stroke-linecap="round" style="--len:40;--dl:1s"/>
+            <!-- trees -->
+            <path d="M60 470 V360" stroke="#2B2420" stroke-width="4" style="--len:120;--dl:.6s"/>
+            <circle class="pop" style="--dl:1.4s" cx="60" cy="340" r="44" fill="#5E7152"/>
+            <path d="M440 470 V380" stroke="#2B2420" stroke-width="4" style="--len:100;--dl:.7s"/>
+            <circle class="pop" style="--dl:1.7s" cx="440" cy="360" r="36" fill="#5E7152"/>
+            <!-- person + child -->
+            <path d="M170 470 v-48 M170 440 l-10 16 M170 440 l10 16" stroke="#3B2A33" stroke-width="4" stroke-linecap="round" style="--len:80;--dl:1.1s"/>
+            <circle class="pop" style="--dl:1.8s" cx="170" cy="412" r="9" fill="#3B2A33"/>
+            <path d="M192 470 v-28" stroke="#3B2A33" stroke-width="4" stroke-linecap="round" style="--len:30;--dl:1.2s"/>
+            <circle class="pop" style="--dl:1.9s" cx="192" cy="434" r="7" fill="#3B2A33"/>
+            <path d="M0 470 H500" stroke="#2B2420" stroke-width="4" style="--len:500"/>
+          </svg>
+          <div class="sticker pop" style="--dl:2.1s"><b>Same-week visits</b>Mornings, evenings &amp; Saturdays</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="help rv" role="navigation" aria-label="Quick tasks">
+      <h2>How can we help today?</h2>
+      <a href="#contact"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="6" width="20" height="18" rx="3"/><path d="M4 11h20M9 3v5M19 3v5"/></svg><b>Book a visit</b><span>Check-ups, sick visits, video</span></a>
+      <a href="#info"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="3" width="14" height="22" rx="7"/><path d="M7 14h14"/></svg><b>Refill a medicine</b><span>Request in the portal</span></a>
+      <a href="#info"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 3h10l5 5v17H7z"/><path d="M11 14h8M11 18h8M11 22h5"/></svg><b>See my results</b><span>Lab results &amp; visit notes</span></a>
+      <a href="#info"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="14" cy="10" r="5"/><path d="M5 25c1-5 5-8 9-8s8 3 9 8"/></svg><b>I’m new here</b><span>What to bring &amp; expect</span></a>
+    </div>
+  </div>
+
+  <section id="care" aria-labelledby="h-care">
+    <div class="wrap">
+      <p class="eyebrow rv">Care for every stage</p>
+      <h2 class="big rv" id="h-care">Care that grows up with your family.</h2>
+      <p class="intro rv">Most families see three or four different doctors. Here, one practice keeps track of everyone, so nothing slips between appointments.</p>
+      <div class="life">
+        <div class="stage rv"><div class="ic"><svg viewBox="0 0 54 54" fill="none" stroke="#A9481F" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="27" cy="24" r="12"/><circle cx="23" cy="23" r="1.4" fill="#A9481F"/><circle cx="31" cy="23" r="1.4" fill="#A9481F"/><path d="M23 29c2 2 6 2 8 0M27 12c0-3 3-4 5-3"/></svg></div><div><h3>Babies</h3><p>Newborn and well-baby visits, growth checks and the first vaccines.</p></div></div>
+        <div class="stage rv"><div class="ic"><svg viewBox="0 0 54 54" fill="none" stroke="#A9481F" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="27" cy="16" r="7"/><path d="M27 23v14M27 28l-8 6M27 28l8 6M27 37l-6 10M27 37l6 10"/></svg></div><div><h3>Kids</h3><p>Yearly well visits, school forms, ear infections and scraped knees.</p></div></div>
+        <div class="stage rv"><div class="ic"><svg viewBox="0 0 54 54" fill="none" stroke="#A9481F" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="16" y="9" width="22" height="36" rx="4"/><path d="M24 39h6"/></svg></div><div><h3>Teens</h3><p>Sports physicals, private time with the doctor and honest answers.</p></div></div>
+        <div class="stage rv"><div class="ic"><svg viewBox="0 0 54 54" fill="none" stroke="#A9481F" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8 30h8l4-10 6 20 5-14 3 4h12"/></svg></div><div><h3>Adults</h3><p>Physicals, blood pressure, diabetes care and women’s health.</p></div></div>
+        <div class="stage rv"><div class="ic"><svg viewBox="0 0 54 54" fill="none" stroke="#A9481F" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="13" r="6"/><path d="M24 19v14l-6 13M24 33l6 13M24 24l8 4M36 26v20"/></svg></div><div><h3>Older adults</h3><p>Medicare wellness visits, medicine reviews and staying independent.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="team" aria-labelledby="h-team" style="padding-top:0">
+    <div class="wrap">
+      <div class="team rv">
+        <div class="portrait" role="img" aria-label="Portrait placeholder">
+          <svg viewBox="0 0 300 300" aria-hidden="true"><rect width="300" height="300" fill="#748866"/><circle cx="150" cy="122" r="52" fill="#C9D3B8"/><path d="M50 300c0-70 45-118 100-118s100 48 100 118z" fill="#C9D3B8"/><path d="M118 214q32 26 64 0" fill="none" stroke="#3B2A33" stroke-width="3"/></svg>
+        </div>
+        <div class="letter">
+          <p class="eyebrow">A note from your doctor</p>
+          <h2 id="h-team">Hello, neighbor.</h2>
+          <p>I grew up going to the same family doctor for twenty years. She knew when to worry and when to reassure us, because she knew us.</p>
+          <p>That’s the kind of practice I’ve built here. Fewer patients, longer visits, and a front desk that picks up the phone.</p>
+          <div class="sig">
+            <svg width="120" height="44" viewBox="0 0 120 44" aria-hidden="true"><path d="M4 30c10-22 18-24 16-6s8-18 16-14-4 22 6 14 10-18 18-12-2 16 8 10 18-14 26-8 10 4 22-2" fill="none" stroke="#F3F1E8" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <div><b data-c="doctor">Dr. Jordan Avery, MD</b><small>Board-certified family physician (placeholder)</small></div>
+          </div>
+          <div class="chips"><span>Speaks English &amp; Spanish</span><span>Sees all ages</span><span>Parent of two (placeholder)</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="info" aria-labelledby="h-info" style="padding-top:0">
+    <div class="wrap">
+      <p class="eyebrow rv">Patient information</p>
+      <h2 class="big rv" id="h-info">Everything you need before you come in.</h2>
+      <div class="tabs rv" role="tablist" aria-label="Patient information topics">
+        <button role="tab" id="tb1" aria-controls="p1" aria-selected="true">New patients</button>
+        <button role="tab" id="tb2" aria-controls="p2" aria-selected="false" tabindex="-1">Insurance &amp; billing</button>
+        <button role="tab" id="tb3" aria-controls="p3" aria-selected="false" tabindex="-1">Patient portal</button>
+        <button role="tab" id="tb4" aria-controls="p4" aria-selected="false" tabindex="-1">After hours</button>
+      </div>
+      <div class="panel rv" role="tabpanel" id="p1" aria-labelledby="tb1">
+        <div><h3>Your first visit</h3><p>Plan for about an hour, including check-in. We’ll text you a secure link to complete your forms at home beforehand.</p><p>Switching from another doctor? Sign a records release in the portal and we’ll request everything for you.</p></div>
+        <ul class="check"><li>Photo ID</li><li>Insurance card, front and back</li><li>A list of medicines and supplements</li><li>Vaccine records for children</li><li>Your questions, written down</li></ul>
+      </div>
+      <div class="panel" role="tabpanel" id="p2" aria-labelledby="tb2" hidden>
+        <div><h3>Insurance &amp; billing</h3><p>We’re in network with most major plans and Medicare (placeholder). Call us before your visit and we’ll confirm your coverage.</p><p>Paying yourself? Ask for our self-pay prices and a good faith estimate before your visit.</p></div>
+        <ul class="check"><li>Pay your bill online in the portal</li><li>Payment plans available on request</li><li>Questions? Our billing team calls you back within one business day</li></ul>
+      </div>
+      <div class="panel" role="tabpanel" id="p3" aria-labelledby="tb3" hidden>
+        <div><h3>Your patient portal</h3><p>One secure place for messages, results and refills. Anything about your health belongs here, not in email or on social media.</p></div>
+        <ul class="check"><li>Message your care team</li><li>See lab results and visit notes</li><li>Request prescription refills</li><li>Book and change appointments</li></ul>
+      </div>
+      <div class="panel" role="tabpanel" id="p4" aria-labelledby="tb4" hidden>
+        <div><h3>When we’re closed</h3><p>Call our main line any time and you’ll be connected with the on-call doctor.</p></div>
+        <div class="callout" style="margin:0"><b>In an emergency, call 911.</b> For a mental health crisis, call or text 988, the Suicide &amp; Crisis Lifeline.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="notes" aria-labelledby="h-notes" style="padding-top:0">
+    <div class="wrap">
+      <p class="eyebrow rv">Health notes</p>
+      <h2 class="big rv" id="h-notes">Good-to-know reads, written by our team.</h2>
+      <div class="filters rv" role="group" aria-label="Filter articles">
+        <button type="button" data-f="all" aria-pressed="true">All</button>
+        <button type="button" data-f="kids" aria-pressed="false">Kids &amp; teens</button>
+        <button type="button" data-f="adults" aria-pressed="false">Adults</button>
+        <button type="button" data-f="seasonal" aria-pressed="false">Seasonal</button>
+      </div>
+      <div class="posts">
+        <article class="post lead rv" data-tags="kids"><button type="button" data-article="school">
+          <div class="art"><svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#C9D3B8"/><rect x="110" y="80" width="180" height="150" rx="20" fill="#A9481F"/><rect x="140" y="60" width="120" height="40" rx="18" fill="none" stroke="#2B2420" stroke-width="6"/><rect x="150" y="130" width="100" height="56" rx="10" fill="#FFFBF4"/><path d="M168 158h64" stroke="#2B2420" stroke-width="5" stroke-linecap="round"/><circle cx="330" cy="70" r="26" fill="#E9A93C"/></svg></div>
+          <div class="txt"><span class="t">Kids &amp; teens</span><h3>Back-to-school check-ups: what to bring and what we check</h3><p>Forms, vaccine records and a few questions worth asking while you’re here.</p></div></button></article>
+        <article class="post rv" data-tags="seasonal adults kids"><button type="button" data-article="sun">
+          <div class="art"><svg viewBox="0 0 400 225" aria-hidden="true"><rect width="400" height="225" fill="#F3D9A8"/><circle cx="200" cy="150" r="70" fill="#E9A93C"/><path d="M0 170h400v55H0z" fill="#5E7152"/></svg></div>
+          <div class="txt"><span class="t">Seasonal</span><h3>Sun safety basics for the whole family</h3></div></button></article>
+        <article class="post rv" data-tags="adults"><button type="button" data-article="newmed">
+          <div class="art"><svg viewBox="0 0 400 225" aria-hidden="true"><rect width="400" height="225" fill="#3B2A33"/><rect x="150" y="50" width="100" height="130" rx="14" fill="#FFFBF4"/><rect x="150" y="50" width="100" height="34" rx="10" fill="#A9481F"/><path d="M175 120h50M175 140h36" stroke="#3B2A33" stroke-width="6" stroke-linecap="round"/></svg></div>
+          <div class="txt"><span class="t">Adults</span><h3>Five questions to ask about any new prescription</h3></div></button></article>
+      </div>
+      <p class="postnote">Health notes share general information only. They aren’t medical advice for your situation, so please talk with your doctor about your own care.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-rev" style="padding-top:0">
+    <div class="wrap">
+      <p class="eyebrow rv">From our patients</p>
+      <h2 class="big rv" id="h-rev">Kind words from the neighborhood.</h2>
+      <div class="revs">
+        <figure class="rev rv" style="margin:0"><p>“The doctor remembered my daughter’s name and her soccer team. That’s why we drive past two other clinics to get here.”</p><small>Parent · placeholder review</small></figure>
+        <figure class="rev rv" style="margin-right:0;margin-left:0;margin-bottom:0"><p>“Booked at 10 pm, seen the next morning.”</p><small>Patient · placeholder review</small></figure>
+        <figure class="rev rv" style="margin:0"><p>“Nobody rushed my dad. They went through every one of his medicines with him.”</p><small>Family member · placeholder review</small></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="h-contact" style="padding-top:0">
+    <div class="wrap">
+      <p class="eyebrow rv">Book &amp; contact</p>
+      <h2 class="big rv" id="h-contact">Come and say hello.</h2>
+      <div class="contact">
+        <div class="vcard rv">
+          <h3>Book a visit</h3>
+          <p style="margin:0 0 18px">Pick a time online in our secure scheduling system, or call and we’ll find one together.</p>
+          <a class="btn btn-clay" href="#" id="schedBtn" style="margin-bottom:24px">See open times</a>
+          <dl>
+            <dt>Address</dt><dd data-c="address">123 Main Street, Suite 200, Your City</dd>
+            <dt>Phone</dt><dd><a href="tel:+15555550142" data-c="phone">(555) 555-0142</a></dd>
+            <dt>Hours</dt><dd>Mon–Fri 8–5, Tue &amp; Thu till 7, Sat 9–12</dd>
+            <dt>Parking</dt><dd>Free, behind the building, step-free entrance</dd>
+          </dl>
+          <p class="urg">In an emergency, call 911.</p>
+        </div>
+        <form class="msg rv" id="msgForm" novalidate>
+          <h3>Send a message</h3>
+          <p style="margin:0;color:var(--ink-2)">For appointments, billing and records.</p>
+          <p class="warn">Please keep health details out of this form. For anything about symptoms or your care, use the patient portal or call us.</p>
+          <div class="f"><label for="n">Your name</label><input id="n" autocomplete="name"></div>
+          <div class="f"><label for="e">Email</label><input id="e" type="email" autocomplete="email"></div>
+          <div class="f"><label for="t">This is about</label><select id="t"><option>An appointment</option><option>Billing or insurance</option><option>Medical records</option><option>Something else</option></select></div>
+          <div class="f"><label for="m">Message</label><textarea id="m"></textarea></div>
+          <button class="btn btn-clay" type="submit">Send message</button>
+          <p class="tiny">Your message travels over an encrypted connection. We never sell your information or use it for advertising.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div><h4 data-c="name">Larkspur Family Health</h4><p style="margin:0;color:var(--ink-2)">Family medicine for every age, in <span data-c="city">Your City</span>.</p></div>
+      <div><h4>Patients</h4><ul><li><a href="#contact">Book a visit</a></li><li><a href="#">Patient portal</a></li><li><a href="#">Pay a bill</a></li><li><a href="#info">New patients</a></li></ul></div>
+      <div><h4>Your rights</h4><ul><li><a href="#">Notice of Privacy Practices</a></li><li><a href="#">Website privacy</a></li><li><a href="#">Accessibility</a></li><li><a href="#">Nondiscrimination &amp; language help</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© <span id="yr"></span> <span data-c="name">Larkspur Family Health</span>. Reviews shown are placeholders.</span><span>In an emergency, call 911.</span></div>
+  </div>
+</footer>
+
+<a class="btn btn-clay mbook" href="#contact">Book a visit</a>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog id="dlg" aria-labelledby="dT"><div class="dlg" id="dB"></div></dialog>
+
+<script>
+/* ---- Swap these placeholders for the real clinic ---- */
+const CLINIC = { name:"Larkspur Family Health", doctor:"Dr. Jordan Avery, MD", city:"Your City", phone:"(555) 555-0142", address:"123 Main Street, Suite 200, Your City" };
+document.querySelectorAll("[data-c]").forEach(el => { const v = CLINIC[el.dataset.c]; if (v) el.textContent = v; });
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+/* measure drawn paths so the line drawing finishes exactly */
+document.querySelectorAll(".draw path").forEach(p => { try { p.style.setProperty("--len", Math.ceil(p.getTotalLength()) + 2); } catch(e){} });
+
+const menuBtn = document.getElementById("menuBtn"), nav = document.getElementById("nav");
+menuBtn.onclick = () => { const o = nav.classList.toggle("open"); menuBtn.setAttribute("aria-expanded", o); };
+nav.addEventListener("click", e => { if (e.target.tagName === "A") { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", false); } });
+
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {rootMargin:"0px 0px -8% 0px"});
+document.querySelectorAll(".rv").forEach(el => io.observe(el));
+
+/* tabs (arrow keys move between tabs) */
+const tabs = [...document.querySelectorAll('[role=tab]')];
+function sel(t){ tabs.forEach(x => { const on = x === t; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; const p = document.getElementById(x.getAttribute("aria-controls")); p.hidden = !on; if (on) p.classList.add("in"); }); }
+tabs.forEach((t,i) => { t.onclick = () => sel(t); t.onkeydown = e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { const n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length]; sel(n); n.focus(); } }; });
+
+/* blog filter */
+const fbtn = document.querySelectorAll("[data-f]");
+fbtn.forEach(b => b.onclick = () => { fbtn.forEach(x => x.setAttribute("aria-pressed", x === b)); const f = b.dataset.f;
+  document.querySelectorAll(".post").forEach(p => p.hidden = !(f === "all" || p.dataset.tags.split(" ").includes(f))); });
+
+const toast = document.getElementById("toast"); let tt;
+const say = m => { toast.textContent = m; toast.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove("show"), 3600); };
+document.getElementById("msgForm").addEventListener("submit", e => { e.preventDefault(); say("Design preview: messages are not sent from this mockup."); });
+document.getElementById("schedBtn").addEventListener("click", e => { e.preventDefault(); say("Design preview: this opens the clinic’s secure scheduling system."); });
+
+const A = {
+  school:{t:"Kids & teens", h:"Back-to-school check-ups: what to bring and what we check", b:`
+    <p>A yearly well visit is a chance to check growth and development, catch up on vaccines and talk about anything on your mind, from sleep to screen time.</p>
+    <h4>What to bring</h4><ul><li>Any school, camp or sports forms that need a doctor’s signature.</li><li>Your child’s vaccine record, if you have a copy.</li><li>A list of medicines, including inhalers or allergy medicines.</li></ul>
+    <h4>Book early</h4><p>Late summer is our busiest time. Booking a few weeks ahead means forms are ready before the first day.</p>
+    <p>Teens may get a few minutes alone with the doctor. It’s a normal part of the visit and helps them learn to manage their own health.</p>`},
+  sun:{t:"Seasonal", h:"Sun safety basics for the whole family", b:`
+    <p>Sunburn can happen on cloudy days and in winter too. A few habits go a long way.</p>
+    <h4>Everyday habits</h4><ul><li>Use a broad-spectrum sunscreen with SPF 30 or higher on skin that clothing won’t cover.</li><li>Reapply about every two hours, and after swimming or sweating.</li><li>Seek shade, especially around midday when the sun is strongest.</li><li>Wear a wide-brimmed hat and sunglasses with UV protection.</li></ul>
+    <p>For babies younger than six months, ask us about the best way to protect them, since shade and clothing come first at that age.</p>`},
+  newmed:{t:"Adults", h:"Five questions to ask about any new prescription", b:`
+    <p>A new medicine comes with a lot of information at once. These questions help you leave the visit, or the pharmacy, feeling sure about it.</p>
+    <h4>Ask</h4><ol><li>What is this medicine for, and how will I know it’s working?</li><li>How and when should I take it, and for how long?</li><li>What side effects are common, and which ones mean I should call?</li><li>Does it interact with anything else I take, including supplements?</li><li>What should I do if I miss a dose?</li></ol>
+    <p>Your pharmacist is a great second source for these answers too.</p>`}
+};
+const dlg = document.getElementById("dlg"), dB = document.getElementById("dB");
+document.querySelectorAll("[data-article]").forEach(b => b.addEventListener("click", () => { const a = A[b.dataset.article];
+  dB.innerHTML = `<button class="x" type="button" onclick="dlg.close()">Close</button><span class="eyebrow">${a.t}</span><h3 id="dT">${a.h}</h3>${a.b}<p class="disc">General information only, not medical advice for your situation. Reviewed by ${CLINIC.doctor}.</p>`; dlg.showModal(); }));
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+</script>
+</body>
+</html>

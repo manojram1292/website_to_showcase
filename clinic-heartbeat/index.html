@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Larkspur Family Health · Primary care in Your City</title>
+<meta name="description" content="Primary care for adults and kids. Book online in a minute, same-week sick visits, evening hours twice a week.">
+<meta name="theme-color" content="#ECE8E0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,700;0,800;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+/* ===== Concept B · Modernist ===== */
+:root{
+  --bone:#ECE8E0; --bone-2:#E2DDD2; --ink:#1C1B18; --ink-2:#4A4740; --cobalt:#1F3E9E; --cobalt-2:#16307E;
+  --tomato:#B83A20; --line:#C9C2B5; --white:#FAF8F4;
+  --grot:"Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif:"Source Serif 4", Georgia, serif;
+  --max:1320px; --gut:clamp(18px,3.4vw,44px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bone);color:var(--ink);font:400 17px/1.55 var(--grot);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,svg,canvas{display:block;max-width:100%}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--ink);color:var(--white);padding:10px 16px;z-index:100}
+.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--tomato);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.note{background:var(--cobalt);color:#E3E8F7;font-size:13px}
+.note .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:7px;padding-bottom:7px}
+.note button{background:none;border:1px solid #8193CF;color:inherit;font:inherit;padding:2px 10px;cursor:pointer}
+
+header{border-bottom:2px solid var(--ink);background:var(--bone);position:sticky;top:0;z-index:40}
+.bar{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:28px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 19px/1 var(--grot);letter-spacing:-.02em}
+.logo i{width:26px;height:26px;background:var(--cobalt);display:grid;place-items:center}
+.logo i::after{content:"";width:10px;height:10px;background:var(--bone);border-radius:50%}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;justify-content:center}
+nav a{text-decoration:none;font-weight:500;font-size:15px;padding:8px 12px;display:block}
+nav a:hover{background:var(--ink);color:var(--bone)}
+.right{display:flex;align-items:center;gap:14px}
+.open-now{font-size:14px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:#2E8B57;flex:none}
+.dot.closed{background:var(--tomato)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:700 15px/1 var(--grot);text-decoration:none;border:0;cursor:pointer;padding:15px 22px;transition:background .2s,color .2s,transform .2s}
+.btn-cobalt{background:var(--cobalt);color:var(--white)}
+.btn-cobalt:hover{background:var(--ink)}
+.btn-line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn-line:hover{background:var(--ink);color:var(--bone)}
+.menu{display:none;background:none;border:2px solid var(--ink);font:700 14px var(--grot);padding:9px 12px;color:var(--ink)}
+@media (max-width:1000px){nav,.open-now{display:none}.menu{display:inline-block}.bar{grid-template-columns:1fr auto}
+  nav.open{display:block;position:absolute;top:68px;left:0;right:0;background:var(--bone);border-bottom:2px solid var(--ink);padding:8px var(--gut) 18px}
+  nav.open ul{flex-direction:column}nav.open a{font-size:22px;font-weight:700}}
+
+/* hero */
+.hero{border-bottom:2px solid var(--ink)}
+.hero-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:0 var(--gut);padding-top:clamp(28px,5vw,64px)}
+.kicker{grid-column:1/-1;display:flex;justify-content:space-between;font-size:14px;font-weight:500;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:clamp(20px,3vw,36px)}
+h1{grid-column:1/9;font:800 clamp(52px,8.6vw,138px)/.9 var(--grot);letter-spacing:-.045em;margin:0}
+h1 .c{color:var(--cobalt)}
+.cell{grid-column:9/13;grid-row:2/4;position:relative;min-height:360px}
+.cell canvas{position:absolute;inset:0;width:100%;height:100%}
+.cell .cap{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:end;font-size:13px;color:var(--ink-2);border-top:1px solid var(--line);padding-top:8px;background:var(--bone)}
+.cell .bpm{font:800 34px/1 var(--grot);color:var(--ink);letter-spacing:-.03em}
+.pause{background:none;border:1px solid var(--ink);font:500 12px var(--grot);padding:8px 12px;min-height:36px;cursor:pointer;color:var(--ink)}
+.lede{grid-column:1/7;font:400 clamp(19px,1.7vw,23px)/1.45 var(--grot);color:var(--ink-2);margin:28px 0 0;max-width:36ch}
+.quick{grid-column:1/-1;display:grid;grid-template-columns:1.2fr 1fr 1fr auto;margin:clamp(28px,4vw,52px) 0 0;border:2px solid var(--ink);border-bottom:0;background:var(--white)}
+.quick label{display:flex;flex-direction:column;gap:4px;padding:14px 18px;border-right:1px solid var(--line);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.quick select{border:0;background:transparent;font:500 17px var(--grot);color:var(--ink);padding:2px 0;letter-spacing:0;text-transform:none;appearance:none;cursor:pointer}
+.quick .btn{padding:0 30px;min-height:72px}
+@media (max-width:900px){.hero-grid>*{grid-column:1/-1!important}.cell{grid-row:auto;min-height:300px;margin-top:24px}.quick{grid-template-columns:1fr 1fr}.quick label:nth-child(2){border-right:0}.quick label{border-bottom:1px solid var(--line)}.quick .btn{grid-column:1/-1;min-height:60px}}
+
+.strip{background:var(--ink);color:var(--bone);font-size:15px;overflow:hidden}
+.strip ul{display:flex;gap:48px;list-style:none;margin:0;padding:16px var(--gut);white-space:nowrap;max-width:var(--max);margin:0 auto;overflow-x:auto;scrollbar-width:none}
+.strip li{display:flex;gap:10px;align-items:center}
+.strip li::before{content:"";width:6px;height:6px;background:var(--tomato)}
+
+section{padding:clamp(64px,9vw,120px) 0;border-bottom:2px solid var(--ink)}
+.label{font:700 13px var(--grot);letter-spacing:.1em;text-transform:uppercase;display:flex;gap:12px;align-items:center;margin:0 0 18px}
+.label b{background:var(--ink);color:var(--bone);padding:3px 7px}
+h2{font:800 clamp(36px,5.2vw,76px)/.95 var(--grot);letter-spacing:-.04em;margin:0 0 clamp(32px,4vw,56px);max-width:16ch}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(12,1fr);gap:2px;background:var(--ink);border:2px solid var(--ink)}
+.svc>div{background:var(--bone);padding:clamp(20px,2.6vw,34px);display:flex;flex-direction:column;justify-content:space-between;min-height:220px}
+.svc h3{font:700 clamp(22px,2.1vw,30px)/1.1 var(--grot);letter-spacing:-.02em;margin:0 0 12px}
+.svc p{margin:0;color:var(--ink-2);font-size:16px}
+.svc ul{list-style:none;padding:0;margin:0;columns:2;column-gap:24px}
+.svc li{padding:7px 0;border-bottom:1px solid var(--line);font-size:16px;break-inside:avoid}
+.s1{grid-column:span 7}.s2{grid-column:span 5}.s3{grid-column:span 4}.s4{grid-column:span 4}.s5{grid-column:span 4}
+.svc .blue{background:var(--cobalt);color:var(--white)}
+.svc .blue p{color:#D5DCF2}
+.svc .big{font:800 clamp(56px,6vw,96px)/.9 var(--grot);letter-spacing:-.05em}
+.svc .tom{background:var(--tomato);color:var(--white)}
+.svc .tom p{color:#FAF8F4}
+.svc a.more{font-weight:700;text-decoration:none;margin-top:18px;display:inline-flex;gap:8px}
+@media (max-width:900px){.svc>div{grid-column:1/-1}.svc ul{columns:1}}
+
+/* first visit timeline */
+.tl{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink)}
+.tl>div{padding:22px 24px 0 0;position:relative}
+.tl>div::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;background:var(--bone);border:2px solid var(--ink);border-radius:50%}
+.tl>div:first-child::before{background:var(--cobalt);border-color:var(--cobalt)}
+.tl small{font:700 12px var(--grot);letter-spacing:.1em;text-transform:uppercase;color:var(--cobalt)}
+.tl h3{font:700 22px/1.15 var(--grot);margin:8px 0 8px;letter-spacing:-.015em}
+.tl p{margin:0;color:var(--ink-2);font-size:16px}
+.info{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gut);margin-top:64px}
+.info>div{grid-column:span 4;border-top:1px solid var(--ink);padding-top:14px}
+.info h4{font:700 15px var(--grot);margin:0 0 8px}
+.info p{margin:0;color:var(--ink-2);font-size:16px}
+.urgent{margin-top:48px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;background:var(--white);border:2px solid var(--ink);padding:18px 22px}
+.urgent strong{font:800 28px var(--grot);color:var(--tomato);letter-spacing:-.02em}
+@media (max-width:900px){.tl{grid-template-columns:1fr 1fr;row-gap:36px}.info>div{grid-column:1/-1}}
+
+/* doctor */
+.docwrap{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gut);align-items:stretch}
+.docart{grid-column:1/6;background:var(--cobalt);aspect-ratio:4/5;position:relative;overflow:hidden}
+.docart svg{position:absolute;inset:0;width:100%;height:100%}
+.docart span{position:absolute;left:16px;bottom:14px;font-size:12px;color:#C9D2F0;letter-spacing:.08em;text-transform:uppercase}
+.doctext{grid-column:7/13;display:flex;flex-direction:column;justify-content:space-between}
+.doctext p.q{font:400 clamp(22px,2.4vw,32px)/1.3 var(--serif);margin:0 0 32px}
+.doctext p.q::first-letter{font-weight:600}
+dl.facts{display:grid;grid-template-columns:auto 1fr;gap:0;margin:0;border-top:2px solid var(--ink)}
+dl.facts dt,dl.facts dd{padding:12px 0;border-bottom:1px solid var(--line);margin:0;font-size:16px}
+dl.facts dt{font-weight:700;padding-right:24px}
+@media (max-width:900px){.docart,.doctext{grid-column:1/-1}}
+
+/* journal */
+.jhead{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.jctl{display:flex;gap:8px;margin-bottom:clamp(32px,4vw,56px)}
+.jctl button{width:48px;height:48px;border:2px solid var(--ink);background:none;cursor:pointer;font:700 20px var(--grot);color:var(--ink)}
+.jctl button:hover{background:var(--ink);color:var(--bone)}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(280px,30%);gap:var(--gut);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px;scrollbar-width:thin}
+.rail article{scroll-snap-align:start}
+.rail button{all:unset;cursor:pointer;display:block}
+.rail button:focus-visible{outline:3px solid var(--tomato);outline-offset:4px}
+.cover{aspect-ratio:3/4;margin-bottom:16px;position:relative;overflow:hidden}
+.cover svg{width:100%;height:100%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.rail button:hover .cover svg{transform:scale(1.04)}
+.cover .no{position:absolute;top:12px;left:14px;font:800 15px var(--grot);color:var(--white);mix-blend-mode:normal}
+.rail h3{font:700 23px/1.15 var(--grot);letter-spacing:-.02em;margin:6px 0 8px}
+.rail .cat{font:700 12px var(--grot);letter-spacing:.1em;text-transform:uppercase;color:var(--cobalt)}
+.rail p{margin:0;color:var(--ink-2);font-size:15px}
+.jnote{font-size:14px;color:var(--ink-2);margin-top:20px;max-width:60ch}
+@media (max-width:700px){.rail{grid-auto-columns:78%}}
+
+dialog{border:2px solid var(--ink);padding:0;max-width:740px;width:calc(100% - 28px);background:var(--white);color:var(--ink)}
+dialog::backdrop{background:rgba(28,27,24,.6)}
+.dlg{padding:clamp(22px,5vw,52px);max-height:86vh;overflow:auto;font:400 18px/1.65 var(--serif)}
+.dlg h3{font:800 clamp(30px,4vw,46px)/1 var(--grot);letter-spacing:-.035em;margin:10px 0 20px}
+.dlg h4{font:700 17px var(--grot);margin:26px 0 6px}
+.dlg .cat{font:700 12px var(--grot);letter-spacing:.1em;text-transform:uppercase;color:var(--cobalt)}
+.dlg .disc{font:400 14px/1.5 var(--grot);color:var(--ink-2);border-top:1px solid var(--line);padding-top:14px;margin-top:28px}
+.x{float:right;position:sticky;top:0;border:2px solid var(--ink);background:var(--white);font:700 14px var(--grot);padding:7px 12px;cursor:pointer;color:var(--ink)}
+
+/* pricing / insurance */
+.ins{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gut)}
+.ins .l{grid-column:1/6}
+.ins .r{grid-column:7/13}
+table.fees{width:100%;border-collapse:collapse;font-size:16px}
+table.fees th,table.fees td{text-align:left;padding:14px 0;border-bottom:1px solid var(--line)}
+table.fees thead th{border-bottom:2px solid var(--ink);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+table.fees td:last-child,table.fees th:last-child{text-align:right;font-weight:700}
+.plans{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.plans span{border:1px solid var(--ink);padding:6px 12px;font-size:15px}
+@media (max-width:900px){.ins .l,.ins .r{grid-column:1/-1}}
+
+/* faq + contact */
+.two{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gut)}
+.two .l{grid-column:1/7}.two .r{grid-column:8/13}
+details{border-top:2px solid var(--ink)}
+details:last-of-type{border-bottom:2px solid var(--ink)}
+summary{list-style:none;cursor:pointer;padding:18px 44px 18px 0;font:700 19px/1.3 var(--grot);position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:12px;font:400 30px var(--grot);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 20px;color:var(--ink-2);max-width:58ch}
+form.contact{background:var(--white);border:2px solid var(--ink);padding:clamp(20px,3vw,32px)}
+form.contact h3{font:800 26px/1.1 var(--grot);letter-spacing:-.02em;margin:0 0 8px}
+.warn{border-left:4px solid var(--tomato);background:#FBE9E4;padding:12px 14px;font-size:15px;margin:14px 0 18px}
+.f{margin-bottom:14px}
+.f label{display:block;font:700 14px var(--grot);margin-bottom:6px}
+.f input,.f select,.f textarea{width:100%;font:400 16px var(--grot);padding:12px;border:1px solid #9C9586;background:var(--bone);color:var(--ink);border-radius:0}
+.f textarea{min-height:100px}
+.sec-note{font-size:13px;color:var(--ink-2);margin-top:12px}
+@media (max-width:900px){.two .l,.two .r{grid-column:1/-1}}
+
+footer{background:var(--ink);color:#CFC9BE;padding:64px 0 32px;font-size:15px}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px}
+footer h4{color:var(--bone);font:700 13px var(--grot);letter-spacing:.1em;text-transform:uppercase;margin:0 0 12px}
+footer ul{list-style:none;padding:0;margin:0}footer li{margin:0 0 8px}
+footer a{color:#EDE9E1;text-decoration:none}footer a:hover{text-decoration:underline}
+.wordmark{font:800 clamp(44px,8vw,120px)/.85 var(--grot);letter-spacing:-.05em;color:var(--bone);margin:0 0 48px}
+.legal{margin-top:48px;border-top:1px solid #45423B;padding-top:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px;color:#A39D91}
+@media (max-width:900px){.fg{grid-template-columns:1fr 1fr}}
+
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,160%);background:var(--ink);color:var(--bone);padding:14px 20px;font-size:15px;z-index:90;transition:transform .4s cubic-bezier(.2,.7,.2,1);max-width:calc(100% - 28px)}
+.toast.show{transform:translate(-50%,0)}
+@media (prefers-reduced-motion:no-preference){
+  .up{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .up.in{opacity:1;transform:none}
+}
+.sticky-book{display:none}
+@media (max-width:700px){.sticky-book{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;min-height:58px}body{padding-bottom:58px}.right .btn-cobalt{display:none}.logo{font-size:17px}}
+</style>
+<meta name="robots" content="noindex">
+<style>html,body{overflow-x:clip}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="note" id="note" role="note"><div class="wrap"><span>Design concept B · Clinic name, doctor, prices and contact details are placeholders.</span><button type="button" onclick="this.closest('.note').remove()">Hide</button></div></div>
+
+<header>
+  <div class="wrap bar">
+    <a href="#top" class="logo" aria-label="Larkspur Family Health, home"><i aria-hidden="true"></i><span data-c="name">Larkspur Family Health</span></a>
+    <nav id="nav" aria-label="Main"><ul>
+      <li><a href="#services">Services</a></li><li><a href="#first-visit">First visit</a></li><li><a href="#doctor">Doctor</a></li><li><a href="#journal">Journal</a></li><li><a href="#costs">Costs</a></li><li><a href="#contact">Contact</a></li>
+    </ul></nav>
+    <div class="right">
+      <span class="open-now" id="openNow"><span class="dot" aria-hidden="true"></span><span>Open today</span></span>
+      <a class="btn btn-cobalt" href="#top-book">Book</a>
+      <button class="menu" id="menuBtn" type="button" aria-controls="nav" aria-expanded="false">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="h1" style="padding:0">
+    <div class="wrap hero-grid">
+      <div class="kicker"><span>Primary care for adults &amp; kids</span><span data-c="city">Your City, ST</span></div>
+      <h1 id="h1">Know your doctor. <span class="c">Keep your doctor.</span></h1>
+      <div class="cell">
+        <canvas id="cellCanvas" aria-hidden="true"></canvas>
+        <div class="cap"><div><div class="bpm">60</div>beats a minute, at rest</div><button class="pause" id="pauseBtn" type="button" aria-pressed="false" hidden>Pause motion</button></div>
+      </div>
+      <p class="lede">One doctor who sees you year after year, appointments you can book at midnight, and evening hours for the days work runs late.</p>
+      <form class="quick" id="top-book" aria-label="Find an appointment">
+        <label>Visit<select aria-label="Type of visit"><option>Check-up or physical</option><option>Sick visit</option><option>Follow-up</option><option>Video visit</option><option>Child well visit</option></select></label>
+        <label>Patient<select aria-label="New or returning"><option>New patient</option><option>Returning</option></select></label>
+        <label>When<select aria-label="Preferred day"><option>Soonest available</option><option>This week</option><option>Next week</option><option>Evenings only</option></select></label>
+        <button class="btn btn-cobalt" type="submit">Find times <span aria-hidden="true">→</span></button>
+      </form>
+    </div>
+  </section>
+
+  <div class="strip" aria-label="Clinic highlights">
+    <ul>
+      <li>Same-week sick visits</li><li>Evenings until 7 pm, Tue &amp; Thu</li><li>Saturday mornings</li><li>Newborns to grandparents</li><li>Video follow-ups</li><li>Lab draws on site</li>
+    </ul>
+  </div>
+
+  <section id="services" aria-labelledby="h-svc">
+    <div class="wrap">
+      <p class="label up"><b>01</b>Services</p>
+      <h2 id="h-svc" class="up">Everything you’d go to a family doctor for.</h2>
+      <div class="svc up">
+        <div class="s1"><div><h3>For adults</h3><p>Prevention, check-ups and help with the long-term stuff.</p></div>
+          <ul><li>Annual physicals</li><li>Blood pressure care</li><li>Diabetes care</li><li>Cholesterol</li><li>Thyroid</li><li>Asthma &amp; allergies</li><li>Women’s health</li><li>Men’s health</li></ul></div>
+        <div class="s2 blue"><div><h3>For kids &amp; teens</h3><p>Well-child visits from the first week home, school and sports forms, and vaccines on time.</p></div><a class="more" href="#top-book">Book a well visit →</a></div>
+        <div class="s3 tom"><span class="big">Same week</span><p>Most sick visits are seen within a few days. Call early and we’ll try for today.</p></div>
+        <div class="s4"><div><h3>Video visits</h3><p>Go over results, adjust medicines or check in after a visit from home.</p></div></div>
+        <div class="s5"><div><h3>On-site labs</h3><p>Routine blood work drawn here, so you don’t need a second trip.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="first-visit" aria-labelledby="h-fv">
+    <div class="wrap">
+      <p class="label up"><b>02</b>Your first visit</p>
+      <h2 id="h-fv" class="up">What happens, start to finish.</h2>
+      <div class="tl up">
+        <div><small>Before</small><h3>Forms from your couch</h3><p>We text you a secure link to fill in your history and consent forms.</p></div>
+        <div><small>Arrive</small><h3>Ten minutes early</h3><p>Bring photo ID, your insurance card and a list of your medicines.</p></div>
+        <div><small>Visit</small><h3>Thirty unhurried minutes</h3><p>Time to talk through your history, your goals and your questions.</p></div>
+        <div><small>After</small><h3>Notes in your portal</h3><p>Your visit summary and results appear in the portal, with a message if anything needs action.</p></div>
+      </div>
+      <div class="info">
+        <div class="up"><h4>Switching doctors?</h4><p>Sign a records release in the portal and we’ll request your old records for you.</p></div>
+        <div class="up"><h4>Bringing a child?</h4><p>Bring their vaccine record if you have it. A parent or guardian should come to the first visit.</p></div>
+        <div class="up"><h4>Need an interpreter?</h4><p>Tell us when you book. Language help is free of charge.</p></div>
+      </div>
+      <div class="urgent up" role="note"><strong>911</strong><p style="margin:0">For a medical emergency, call 911. For a mental health crisis, call or text 988. After hours, our main line connects you to the on-call doctor.</p></div>
+    </div>
+  </section>
+
+  <section id="doctor" aria-labelledby="h-doc">
+    <div class="wrap">
+      <p class="label up"><b>03</b>Your doctor</p>
+      <div class="docwrap">
+        <div class="docart up" role="img" aria-label="Portrait placeholder">
+          <svg viewBox="0 0 400 500" aria-hidden="true">
+            <rect width="400" height="500" fill="#1F3E9E"/>
+            <circle cx="200" cy="200" r="78" fill="#2B4DB4"/>
+            <path d="M60 500c0-100 62-176 140-176s140 76 140 176z" fill="#2B4DB4"/>
+            <rect x="40" y="40" width="64" height="64" fill="none" stroke="#ECE8E0" stroke-width="2"/>
+            <circle cx="330" cy="90" r="20" fill="#B83A20"/>
+          </svg><span>Portrait placeholder</span>
+        </div>
+        <div class="doctext up">
+          <div>
+            <h2 id="h-doc" style="margin-bottom:24px"><span data-c="doctor">Dr. Jordan Avery, MD</span></h2>
+            <p class="q">I trained in big hospital systems where a visit lasted eight minutes. I opened this clinic to do the opposite: fewer patients, longer visits, and a doctor you can actually reach.</p>
+          </div>
+          <dl class="facts">
+            <dt>Specialty</dt><dd>Family Medicine, board certified (placeholder)</dd>
+            <dt>Training</dt><dd>University Hospital residency (placeholder)</dd>
+            <dt>Languages</dt><dd>English, Spanish (placeholder)</dd>
+            <dt>Outside clinic</dt><dd>Coaching youth soccer (placeholder)</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="journal" aria-labelledby="h-j">
+    <div class="wrap">
+      <p class="label up"><b>04</b>Journal</p>
+      <div class="jhead">
+        <h2 id="h-j" class="up" style="margin-bottom:0">Short reads from the clinic.</h2>
+        <div class="jctl"><button type="button" id="prev" aria-label="Previous articles">←</button><button type="button" id="next" aria-label="Next articles">→</button></div>
+      </div>
+      <div class="rail" id="rail" tabindex="0" aria-label="Journal articles">
+        <article><button type="button" data-article="meds">
+          <div class="cover"><svg viewBox="0 0 300 400" aria-hidden="true"><rect width="300" height="400" fill="#1F3E9E"/><rect x="60" y="110" width="180" height="70" rx="35" fill="#ECE8E0"/><rect x="150" y="110" width="90" height="70" rx="0" fill="#B83A20"/><rect x="150" y="110" width="90" height="70" rx="35" fill="#B83A20"/><path d="M60 260h180M60 290h140M60 320h160" stroke="#8EA0DB" stroke-width="6"/></svg><span class="no">No. 01</span></div>
+          <span class="cat">Be prepared</span><h3>The medicine list that saves you time at every visit</h3><p>What to write down, and why supplements count too.</p></button></article>
+        <article><button type="button" data-article="move">
+          <div class="cover"><svg viewBox="0 0 300 400" aria-hidden="true"><rect width="300" height="400" fill="#B83A20"/><circle cx="150" cy="170" r="90" fill="none" stroke="#ECE8E0" stroke-width="18" stroke-dasharray="380 600" transform="rotate(-90 150 170)"/><text x="150" y="186" text-anchor="middle" font-family="Schibsted Grotesk, sans-serif" font-weight="800" font-size="46" fill="#ECE8E0">150</text><path d="M60 320h180" stroke="#ECE8E0" stroke-width="6"/></svg><span class="no">No. 02</span></div>
+          <span class="cat">Everyday health</span><h3>What 150 minutes of activity a week really looks like</h3><p>Breaking the guideline into days you can actually picture.</p></button></article>
+        <article><button type="button" data-article="hands">
+          <div class="cover"><svg viewBox="0 0 300 400" aria-hidden="true"><rect width="300" height="400" fill="#E2DDD2"/><g fill="none" stroke="#1F3E9E" stroke-width="6"><circle cx="150" cy="180" r="30"/><circle cx="150" cy="180" r="60"/><circle cx="150" cy="180" r="90"/></g><text x="150" y="330" text-anchor="middle" font-family="Schibsted Grotesk, sans-serif" font-weight="800" font-size="40" fill="#1C1B18">20 sec</text></svg><span class="no" style="color:#1C1B18">No. 03</span></div>
+          <span class="cat">Prevention</span><h3>Handwashing: the twenty-second habit</h3><p>The simplest thing we recommend, done properly.</p></button></article>
+        <article><button type="button" data-article="video">
+          <div class="cover"><svg viewBox="0 0 300 400" aria-hidden="true"><rect width="300" height="400" fill="#1C1B18"/><rect x="50" y="100" width="200" height="140" fill="none" stroke="#ECE8E0" stroke-width="6"/><circle cx="150" cy="160" r="26" fill="#B83A20"/><path d="M110 240c0-26 18-40 40-40s40 14 40 40" fill="#B83A20"/><path d="M110 300h80" stroke="#ECE8E0" stroke-width="6"/></svg><span class="no">No. 04</span></div>
+          <span class="cat">Visits</span><h3>Getting ready for a video visit</h3><p>Five minutes of setup that make the call go smoothly.</p></button></article>
+      </div>
+      <p class="jnote">Journal articles share general health information. They are not medical advice for your situation, so please talk with your doctor about your own care.</p>
+    </div>
+  </section>
+
+  <section id="costs" aria-labelledby="h-cost">
+    <div class="wrap ins">
+      <div class="l">
+        <p class="label up"><b>05</b>Costs &amp; insurance</p>
+        <h2 id="h-cost" class="up">No surprises on the bill.</h2>
+        <p class="up" style="color:var(--ink-2);max-width:40ch">We’re in network with most major plans. If you’re paying yourself, these are our standard prices, quoted before your visit.</p>
+        <div class="plans up" aria-label="Plans accepted (placeholder)"><span>Medicare</span><span>Plan A</span><span>Plan B</span><span>Plan C</span><span>Plan D</span></div>
+      </div>
+      <div class="r up">
+        <table class="fees"><caption class="sr">Self-pay prices (placeholder)</caption>
+          <thead><tr><th scope="col">Self-pay visit</th><th scope="col">Price</th></tr></thead>
+          <tbody>
+            <tr><td>New patient visit</td><td>$000</td></tr>
+            <tr><td>Follow-up visit</td><td>$000</td></tr>
+            <tr><td>Sick visit</td><td>$000</td></tr>
+            <tr><td>Video visit</td><td>$000</td></tr>
+          </tbody>
+        </table>
+        <p class="sec-note">Placeholder prices. You can ask for a good faith estimate of costs before any scheduled service.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="h-faq">
+    <div class="wrap two">
+      <div class="l">
+        <p class="label up"><b>06</b>Questions</p>
+        <h2 id="h-faq" class="up">Asked at the front desk.</h2>
+        <div class="up">
+          <details><summary>How fast can I be seen if I’m sick?</summary><p>Usually within a few days, often the same day if you call in the morning.</p></details>
+          <details><summary>Can I message the doctor?</summary><p>Yes, through the secure patient portal. We answer within one business day. Please don’t use email or social media for health questions.</p></details>
+          <details><summary>Do you see the whole family?</summary><p>Yes, from newborns to older adults.</p></details>
+          <details><summary>Where do I park?</summary><p>Free parking behind the building, with a step-free entrance and an elevator.</p></details>
+        </div>
+      </div>
+      <div class="r">
+        <form class="contact up" id="contactForm" novalidate>
+          <h3>Send us a note</h3>
+          <p style="margin:0;color:var(--ink-2);font-size:15px">For appointments, billing and records.</p>
+          <p class="warn">Please keep health details out of this form. For anything about symptoms or care, use the patient portal or call <span data-c="phone">(555) 555-0142</span>.</p>
+          <div class="f"><label for="n">Name</label><input id="n" autocomplete="name"></div>
+          <div class="f"><label for="e">Email or phone</label><input id="e" autocomplete="email"></div>
+          <div class="f"><label for="t">Topic</label><select id="t"><option>Appointments</option><option>Billing &amp; insurance</option><option>Records</option><option>Other</option></select></div>
+          <div class="f"><label for="m">Message</label><textarea id="m"></textarea></div>
+          <button class="btn btn-cobalt" type="submit" style="width:100%">Send</button>
+          <p class="sec-note">Sent over an encrypted connection. We never sell or share your information for advertising.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="wordmark" data-c="short">Larkspur</p>
+    <div class="fg">
+      <div><h4>Visit</h4><ul><li data-c="addressLine">123 Main Street, Suite 200</li><li data-c="city">Your City, ST</li><li><a href="tel:+15555550142" data-c="phone">(555) 555-0142</a></li></ul></div>
+      <div><h4>Hours</h4><ul><li>Mon, Wed 8–5</li><li>Tue, Thu 8–7</li><li>Fri 8–4</li><li>Sat 9–12</li></ul></div>
+      <div><h4>Patients</h4><ul><li><a href="#">Patient portal</a></li><li><a href="#">Pay a bill</a></li><li><a href="#">Request records</a></li></ul></div>
+      <div><h4>Your rights</h4><ul><li><a href="#">Notice of Privacy Practices</a></li><li><a href="#">Website privacy</a></li><li><a href="#">Accessibility</a></li><li><a href="#">Nondiscrimination &amp; language help</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© <span id="yr"></span> <span data-c="name">Larkspur Family Health</span></span><span>In an emergency, call 911.</span></div>
+  </div>
+</footer>
+
+<a class="btn btn-cobalt sticky-book" href="#top-book">Book a visit</a>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog id="dlg" aria-labelledby="dlgT"><div class="dlg" id="dlgB"></div></dialog>
+
+<script>
+/* ---- Swap these placeholders for the real clinic ---- */
+const CLINIC = { name:"Larkspur Family Health", short:"Larkspur", doctor:"Dr. Jordan Avery, MD", city:"Your City, ST", phone:"(555) 555-0142", addressLine:"123 Main Street, Suite 200" };
+/* Opening hours, 24h clock, by weekday (0 = Sunday) */
+const HOURS = {0:null,1:[8,17],2:[8,19],3:[8,17],4:[8,19],5:[8,16],6:[9,12]};
+document.querySelectorAll("[data-c]").forEach(el => { const v = CLINIC[el.dataset.c]; if (v) el.textContent = v; });
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+(function(){ const d = new Date(), h = HOURS[d.getDay()], now = d.getHours() + d.getMinutes()/60, el = document.getElementById("openNow");
+  const fmt = x => { const hr = Math.floor(x), ap = hr >= 12 ? "pm" : "am"; return ((hr % 12) || 12) + " " + ap; };
+  let txt, open = false;
+  if (h && now >= h[0] && now < h[1]) { txt = "Open now until " + fmt(h[1]); open = true; }
+  else if (h && now < h[0]) txt = "Opens today at " + fmt(h[0]);
+  else txt = "Closed now · call for the on-call doctor";
+  el.lastElementChild.textContent = txt; el.firstElementChild.classList.toggle("closed", !open);
+})();
+
+const menuBtn = document.getElementById("menuBtn"), nav = document.getElementById("nav");
+menuBtn.onclick = () => { const o = nav.classList.toggle("open"); menuBtn.setAttribute("aria-expanded", o); };
+nav.addEventListener("click", e => { if (e.target.tagName === "A") { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", false); } });
+
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {rootMargin:"0px 0px -8% 0px"});
+document.querySelectorAll(".up").forEach(el => io.observe(el));
+
+const rail = document.getElementById("rail");
+document.getElementById("prev").onclick = () => rail.scrollBy({left:-rail.clientWidth*.8, behavior:"smooth"});
+document.getElementById("next").onclick = () => rail.scrollBy({left: rail.clientWidth*.8, behavior:"smooth"});
+
+const toast = document.getElementById("toast"); let tt;
+const say = m => { toast.textContent = m; toast.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove("show"), 3600); };
+document.getElementById("top-book").addEventListener("submit", e => { e.preventDefault(); say("Design preview: this opens open times in the clinic’s secure scheduling system."); });
+document.getElementById("contactForm").addEventListener("submit", e => { e.preventDefault(); say("Design preview: messages are not sent from this mockup."); });
+
+const A = {
+  meds:{cat:"Be prepared", t:"The medicine list that saves you time at every visit", b:`
+    <p>Doctors ask about your medicines at almost every visit, because they affect how other treatments work. A written list is faster and more accurate than memory.</p>
+    <h4>What to include</h4><ul><li>Every prescription, with the dose and how often you take it.</li><li>Over-the-counter medicines, such as pain relievers or allergy pills.</li><li>Vitamins, supplements and herbal products.</li><li>Any medicine you stopped recently, and why.</li><li>Allergies or bad reactions you’ve had to a medicine.</li></ul>
+    <h4>Keep it current</h4><p>A note on your phone works well. Update it whenever something changes, and bring it to every appointment, including visits to specialists and urgent care.</p>`},
+  move:{cat:"Everyday health", t:"What 150 minutes of activity a week really looks like", b:`
+    <p>The CDC’s guideline for adults is at least 150 minutes of moderate-intensity activity a week, plus muscle-strengthening activity on two or more days.</p>
+    <h4>Picture it</h4><ul><li>Thirty minutes of brisk walking, five days a week.</li><li>Or a few ten-minute walks spread through the day.</li><li>Moderate means you can talk, but not sing.</li><li>Strength work can be body-weight exercises, resistance bands or yard work like digging.</li></ul>
+    <p>Starting smaller is fine. If you have a health condition or haven’t been active for a while, talk with your doctor about what suits you.</p>`},
+  hands:{cat:"Prevention", t:"Handwashing: the twenty-second habit", b:`
+    <p>The CDC recommends washing with soap and water and scrubbing for at least 20 seconds. That’s about two rounds of “Happy Birthday.”</p>
+    <h4>The steps</h4><ul><li>Wet your hands with clean running water.</li><li>Lather the backs of your hands, between your fingers and under your nails.</li><li>Scrub for at least 20 seconds.</li><li>Rinse, then dry with a clean towel or air dry.</li></ul>
+    <p>When soap and water aren’t available, a hand sanitizer with at least 60% alcohol is a good backup, but washing is best when hands are visibly dirty.</p>`},
+  video:{cat:"Visits", t:"Getting ready for a video visit", b:`
+    <p>Video visits work well for follow-ups, reviewing results and adjusting medicines. A little setup helps the call go smoothly.</p>
+    <h4>Before the call</h4><ul><li>Join from a quiet, private room with good light in front of you.</li><li>Test your camera, microphone and the portal link a few minutes early.</li><li>Have your medicine list and any home readings, like blood pressure, nearby.</li><li>Charge your phone or plug in your laptop.</li></ul>
+    <p>If the doctor needs to examine you in person, we’ll help you book a clinic visit.</p>`}
+};
+const dlg = document.getElementById("dlg"), dlgB = document.getElementById("dlgB");
+document.querySelectorAll("[data-article]").forEach(b => b.addEventListener("click", () => { const a = A[b.dataset.article];
+  dlgB.innerHTML = `<button class="x" type="button" onclick="dlg.close()">Close</button><span class="cat">${a.cat}</span><h3 id="dlgT">${a.t}</h3>${a.b}<p class="disc">General information only, not medical advice for your situation. Reviewed by ${CLINIC.doctor}.</p>`; dlg.showModal(); }));
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+</script>
+
+<script type="module">
+/* Hero: a sphere of points that swells with a two-part heartbeat at 60 bpm. Matte, no glow. */
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const host = document.querySelector(".cell"), canvas = document.getElementById("cellCanvas");
+try {
+  const THREE = await import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js");
+  const r = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true, powerPreference:"low-power"});
+  r.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, .1, 50); cam.position.set(0, 0, 8.6);
+  const N = innerWidth < 700 ? 2600 : 4200, base = new Float32Array(N*3), pos = new Float32Array(N*3), col = new Float32Array(N*3);
+  const cobalt = new THREE.Color(0x1F3E9E), tomato = new THREE.Color(0xB83A20), ink = new THREE.Color(0x1C1B18);
+  for (let i = 0; i < N; i++) { // Fibonacci sphere
+    const y = 1 - (i / (N - 1)) * 2, rad = Math.sqrt(1 - y*y), th = i * 2.399963;
+    base[i*3] = Math.cos(th)*rad; base[i*3+1] = y; base[i*3+2] = Math.sin(th)*rad;
+    const c = i % 97 === 0 ? tomato : (i % 5 === 0 ? ink : cobalt); col.set([c.r, c.g, c.b], i*3);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(pos, 3)); g.setAttribute("color", new THREE.BufferAttribute(col, 3));
+  const m = new THREE.PointsMaterial({size:.045, vertexColors:true, sizeAttenuation:true});
+  const pts = new THREE.Points(g, m); scene.add(pts);
+  const ease = x => Math.exp(-x*x);
+  function frame(t){
+    const ph = t % 1; // 1 s per beat = 60 bpm
+    const beat = .09*ease((ph - .05)/.05) + .05*ease((ph - .22)/.06); // lub, then dub
+    for (let i = 0; i < N; i++) {
+      const x = base[i*3], y = base[i*3+1], z = base[i*3+2];
+      const n = .06*Math.sin(3*x + t*.6) * Math.cos(3*y - t*.4) + .04*Math.sin(5*z + t*.5);
+      const s = 2.1 * (1 + beat + n);
+      pos[i*3] = x*s; pos[i*3+1] = y*s; pos[i*3+2] = z*s;
+    }
+    g.attributes.position.needsUpdate = true;
+    pts.rotation.y = t*.12; pts.rotation.x = .35;
+    r.render(scene, cam);
+  }
+  const size = () => { const b = host.getBoundingClientRect(); r.setSize(b.width, b.height, false); cam.aspect = b.width/b.height; cam.updateProjectionMatrix(); };
+  size(); addEventListener("resize", size);
+  let vis = true, paused = false; new IntersectionObserver(([e]) => vis = e.isIntersecting).observe(host);
+  const pb = document.getElementById("pauseBtn");
+  if (reduce) frame(.6);
+  else {
+    pb.hidden = false; pb.onclick = () => { paused = !paused; pb.setAttribute("aria-pressed", paused); pb.textContent = paused ? "Play motion" : "Pause motion"; };
+    const t0 = performance.now();
+    (function loop(now){ requestAnimationFrame(loop); if (!vis || paused || document.hidden) return; frame((now - t0)/1000); })(t0);
+  }
+} catch (e) { canvas.remove(); }
+</script>
+</body>
+</html>
